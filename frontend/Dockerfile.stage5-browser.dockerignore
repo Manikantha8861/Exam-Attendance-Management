@@ -1,0 +1,24 @@
+# Only explicit Stage 5 Dockerfile inputs.
+**
+!Dockerfile.stage5-browser
+!Dockerfile.stage5-browser.dockerignore
+!package.json
+!package-lock.json
+!next.config.ts
+!next-env.d.ts
+!tsconfig.json
+!src/
+!src/**
+**/.env*
+**/.git
+**/.git/**
+**/media
+**/media/**
+**/uploads
+**/uploads/**
+**/secrets
+**/secrets/**
+**/*.pem
+**/*.key
+**/*.db
+**/*.sqlite*

@@ -1,0 +1,28 @@
+{
+    auto_https off
+}
+
+https://localhost:8443 {
+    tls /run/secrets/browser_cert /run/secrets/browser_key
+
+    @api path /api/*
+    handle @api {
+        reverse_proxy https://django:8443 {
+            header_up -Forwarded
+            header_up -X-Forwarded-*
+            header_up -X-Real-IP
+            header_up -X-Client-Cert
+            header_up -X-SSL-Client-*
+            header_up Host localhost:8443
+            header_up X-Forwarded-Proto https
+            transport http {
+                tls_trust_pool file /run/secrets/django_server_ca
+                tls_client_auth /run/secrets/caddy_client_cert /run/secrets/caddy_client_key
+                tls_server_name django
+            }
+        }
+    }
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

@@ -1,0 +1,7 @@
+Django==5.2.6
+django-ninja==1.7.0
+psycopg[binary]==3.3.5
+webauthn==3.0.0
+cryptography==50.0.1
+openpyxl>=3.1.5,<3.2
+defusedxml>=0.7.1,<0.8

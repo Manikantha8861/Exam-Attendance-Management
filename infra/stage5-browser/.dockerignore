@@ -1,0 +1,4 @@
+**
+!backend-requirements.txt
+!gunicorn.conf.py
+!stage5-db-operation.py

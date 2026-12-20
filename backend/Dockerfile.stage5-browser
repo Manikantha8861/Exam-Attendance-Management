@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements.txt /tmp/requirements.txt
+COPY --from=stage5infra backend-requirements.txt /tmp/stage5-requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt -r /tmp/stage5-requirements.txt
+COPY attendance_core/ /app/attendance_core/
+COPY apps/ /app/apps/
+COPY manage.py /app/manage.py
+COPY --from=stage5infra gunicorn.conf.py stage5-db-operation.py /opt/stage5/
+CMD ["gunicorn", "--config", "/opt/stage5/gunicorn.conf.py", "attendance_core.wsgi:application"]

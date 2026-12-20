@@ -1,0 +1,12 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #172335;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 64rem; margin: 4rem auto; padding: 2rem; }
+.eyebrow { color: #245c63; font-weight: 700; letter-spacing: 0.12em; }
+h1 { line-height: 1.2; }

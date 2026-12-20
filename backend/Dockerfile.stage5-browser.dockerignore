@@ -1,0 +1,25 @@
+# Only explicit Stage 5 Dockerfile inputs, with generated files excluded.
+**
+!Dockerfile.stage5-browser
+!Dockerfile.stage5-browser.dockerignore
+!requirements.txt
+!manage.py
+!attendance_core/
+!attendance_core/**
+!apps/
+!apps/**
+**/__pycache__
+**/*.pyc
+**/.env*
+**/.git
+**/.git/**
+**/media
+**/media/**
+**/uploads
+**/uploads/**
+**/secrets
+**/secrets/**
+**/*.pem
+**/*.key
+**/*.db
+**/*.sqlite*

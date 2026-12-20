@@ -1,0 +1,13 @@
+# Physical-first QR workflow
+
+An authenticated invigilator with attendance.qr.scan and attendance.qr.associate must be assigned to the active tenant's open room session. A successful scan stores the exact decoded payload, extracted identifier and server-canonical identity before USN entry. Repeat scans in the same session return the existing record when the payload matches. The same canonical ID cannot be used twice in a tenant, including across examinations; other tenants have independent uniqueness.
+
+The parser supports a plain identifier, JSON object containing recognized booklet identifier keys, and HTTP(S) URLs with a recognized identifier query parameter or a final path segment. Conflicting recognized identifiers are rejected. JSON arrays, control characters and empty identifiers are rejected. An ambiguous source QR format is not guessed. Canonical identity uses Unicode NFKC, trimming and uppercase. The original payload is stored separately and is never generated or replaced.
+
+USN association resolves the active student allocation in the same room and rechecks registered status and current eligibility. Failed verification records an audit event and keeps the pending scan. Neither scanning nor association creates an attendance decision.
+
+Correction requires attendance.qr.correct, a correction officer or examination supervisor membership, recent step-up, reason, explicit target allocation and independently entered USN. The target must match the original room and current eligibility. Before and after allocation IDs and actor are stored in history and audit. No attendance records are updated. Pending review across closed or inactive sessions uses attendance.qr.review for authorized reviewers. Invigilators can recover pending scans for their own active session.
+
+The browser workspace uses BarcodeDetector and camera APIs. Unsupported browsers display an error; no fallback scanner library was installed. Camera access requires a suitable secure origin and browser permission. No manual pretend-scan path is provided.
+
+The model and migration are authored and not executed. Database uniqueness, concurrency, authorization, browser scanning, CSRF, correction and history protections require isolated verification. Canonicalization enforcement for direct database writes, database-level immutable history, institutional QR retention, grant/provisioning workflows and historical migration remain unresolved. Closed or cancelled records are protected by foreign keys, but retention and deletion rules remain subject to institutional policy. Stage 5 policy-gated operations remain disabled.
